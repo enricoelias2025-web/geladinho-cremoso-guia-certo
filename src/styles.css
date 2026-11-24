@@ -153,3 +153,36 @@
     color: var(--color-foreground);
   }
 }
+
+:root {
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.27 0 0);
+  --petroleo: oklch(0.39 0.06 222);
+  --coral: oklch(0.7 0.15 24);
+  --cta: oklch(0.6 0.19 27);
+  --cta-hover: oklch(0.54 0.18 27);
+  --rosa: oklch(0.97 0.015 5);
+  --creme: oklch(0.985 0.015 75);
+  --primary: var(--cta);
+  --primary-foreground: oklch(1 0 0);
+  --muted-foreground: oklch(0.45 0 0);
+  --border: oklch(0.92 0.02 20);
+  --shadow-soft: 0 6px 20px -8px color-mix(in oklab, var(--cta) 45%, transparent);
+  --shadow-card: 0 10px 30px -18px color-mix(in oklab, var(--petroleo) 40%, transparent);
+}
+@theme inline {
+  --color-petroleo: var(--petroleo);
+  --color-coral: var(--coral);
+  --color-cta: var(--cta);
+  --color-cta-hover: var(--cta-hover);
+  --color-rosa: var(--rosa);
+  --color-creme: var(--creme);
+  --font-sans: "Poppins", system-ui, sans-serif;
+  --shadow-soft: var(--shadow-soft);
+  --shadow-card: var(--shadow-card);
+}
+@layer base {
+  html { font-size: 17px; }
+  body { font-family: var(--font-sans); line-height: 1.6; overflow-x: hidden; }
+  h1, h2, h3 { color: var(--color-petroleo); font-weight: 700; line-height: 1.2; }
+}
