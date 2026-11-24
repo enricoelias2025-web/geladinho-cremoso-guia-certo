@@ -8,6 +8,8 @@ import img2 from "@/assets/img2.png.asset.json";
 import img3 from "@/assets/img3.png.asset.json";
 import img4 from "@/assets/img4.png.asset.json";
 import img5 from "@/assets/img5.png.asset.json";
+import bonusSobremesas from "@/assets/bonus-sobremesas-festivas.png.asset.json";
+import bonusPanetones from "@/assets/bonus-panetones-gourmet.png.asset.json";
 
 const TITLE = "Geladinho Cremoso do Zero | Guia Certo";
 const DESC = "E-book com 40 receitas de geladinho gourmet, custo por unidade e preço de venda sugerido. Acesso imediato.";
@@ -56,6 +58,25 @@ const Img = ({ src, alt, eager = false, className = "" }: { src: string; alt: st
   />
 );
 
+const bonuses = [
+  {
+    title: "Bônus 1 — Sobremesas Festivas",
+    description: "Receitas de sobremesas geladas para as festas de fim de ano.",
+    image: bonusSobremesas.url,
+    alt: "Taças de sobremesa festiva com creme, frutas vermelhas, mirtilos e biscoitos em formato de estrela",
+    width: 1136,
+    height: 1408,
+  },
+  {
+    title: "Bônus 2 — Panetones Gourmet",
+    description: "Receitas de panetones recheados para as encomendas de fim de ano.",
+    image: bonusPanetones.url,
+    alt: "Panetone gourmet com gotas de chocolate e uma fatia recheada com creme de chocolate",
+    width: 1024,
+    height: 1536,
+  },
+];
+
 const faqs = [
   ["O que vou receber?", "Um e-book em PDF com 40 receitas de geladinho gourmet, a tabela de custo e preço de venda e 2 bônus."],
   ["Como recebo o material?", "Por e-mail, logo após a confirmação do pagamento."],
@@ -70,12 +91,28 @@ function Index() {
   const offerRef = useRef<HTMLElement>(null);
   const [pastHero, setPastHero] = useState(false);
   const [offerVisible, setOfferVisible] = useState(false);
+  const viewContentTracked = useRef(false);
 
   useEffect(() => {
     const h = heroRef.current, o = offerRef.current;
     if (!h || !o) return;
     const ioH = new IntersectionObserver(([e]) => e && setPastHero(!e.isIntersecting && e.boundingClientRect.top < 0));
-    const ioO = new IntersectionObserver(([e]) => e && setOfferVisible(e.isIntersecting));
+    const ioO = new IntersectionObserver(([e]) => {
+      if (!e) return;
+      setOfferVisible(e.isIntersecting);
+      if (e.isIntersecting && !viewContentTracked.current) {
+        const fbq = (window as Window & { fbq?: (...args: unknown[]) => void }).fbq;
+        if (typeof fbq === "function") {
+          viewContentTracked.current = true;
+          fbq("track", "ViewContent", {
+            content_name: "Geladinho Cremoso do Zero",
+            content_type: "product",
+            value: 9.9,
+            currency: "BRL",
+          });
+        }
+      }
+    });
     ioH.observe(h); ioO.observe(o);
     return () => { ioH.disconnect(); ioO.disconnect(); };
   }, []);
@@ -83,16 +120,12 @@ function Index() {
 
   return (
     <div className="text-foreground">
-      <header className="py-5">
-        <img src={logo.url} alt="Guia Certo" width={1493} height={309} className="mx-auto h-9 w-auto sm:h-10" />
-      </header>
-
       <main>
         {/* 2 HERO */}
-        <section ref={heroRef} className="bg-rosa py-10 lg:py-16">
+        <section ref={heroRef} className="bg-rosa pb-10 pt-5 sm:pt-6 lg:py-12">
           <Container className="grid items-center gap-8 lg:grid-cols-2 lg:gap-14">
-            <Img src={img1.url} alt="Geladinhos cremosos de vários sabores em saquinhos, sobre uma tigela com gelo" eager className="aspect-[4/5] lg:aspect-[3/4]" />
-            <div>
+            <Img src={img1.url} alt="Geladinhos cremosos de vários sabores em saquinhos, sobre uma tigela com gelo" eager className="order-2 aspect-[4/5] lg:order-1 lg:aspect-[3/4]" />
+            <div className="order-1 lg:order-2">
               <span className="inline-block rounded-full bg-background px-4 py-1.5 text-sm font-semibold text-petroleo">E-book em PDF • Acesso imediato</span>
               <h1 className="mt-4 text-3xl sm:text-4xl lg:text-5xl">Geladinho Cremoso do Zero: 40 receitas com custo e preço de venda</h1>
               <p className="mt-4 text-lg">Aprenda a fazer geladinho gourmet cremoso em casa e saiba quanto cobrar por cada saquinho.</p>
@@ -197,14 +230,19 @@ function Index() {
           <Container className="max-w-4xl">
             <h2 className="text-center text-3xl sm:text-4xl">Você ainda leva 2 bônus</h2>
             <div className="mt-10 grid gap-6 md:grid-cols-2">
-              {[
-                ["Bônus 1 — Sobremesas Festivas", "Receitas de sobremesas geladas para as festas de fim de ano."],
-                ["Bônus 2 — Panetones Gourmet", "Receitas de panetones recheados para as encomendas de fim de ano."],
-              ].map(([t, d]) => (
-                <div key={t} className="rounded-2xl border border-border bg-background p-5 shadow-card">
-                  <div className="flex aspect-[4/3] items-center justify-center rounded-xl bg-muted text-muted-foreground">imagem do bônus</div>
-                  <h3 className="mt-4 text-xl">{t}</h3>
-                  <p className="mt-1">{d}</p>
+              {bonuses.map((bonus) => (
+                <div key={bonus.title} className="rounded-2xl border border-border bg-background p-5 shadow-card">
+                  <img
+                    src={bonus.image}
+                    alt={bonus.alt}
+                    width={bonus.width}
+                    height={bonus.height}
+                    loading="lazy"
+                    decoding="async"
+                    className="aspect-[4/5] w-full rounded-xl object-cover"
+                  />
+                  <h3 className="mt-4 text-xl">{bonus.title}</h3>
+                  <p className="mt-1">{bonus.description}</p>
                 </div>
               ))}
             </div>
@@ -307,7 +345,7 @@ function Index() {
       <footer className="border-t border-border bg-creme py-10 pb-28 md:pb-10">
         <Container className="space-y-4 text-center text-sm">
           <img src={logo.url} alt="Guia Certo" width={1493} height={309} loading="lazy" className="mx-auto h-8 w-auto" />
-          <p>[E-MAIL DE CONTATO]</p>
+          <p><a href="mailto:henricoelias2025@gmail.com" className="break-all font-semibold text-petroleo underline">henricoelias2025@gmail.com</a></p>
           <p className="flex justify-center gap-6">
             <Link to="/termos" className="font-semibold text-petroleo underline">Termos de uso</Link>
             <Link to="/privacidade" className="font-semibold text-petroleo underline">Política de privacidade</Link>
