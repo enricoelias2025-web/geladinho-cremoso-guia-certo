@@ -81,10 +81,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Geladinho Cremoso do Zero | Guia Certo" },
-      { name: "author", content: "Guia Certo" },
+      { title: "Geladinho Cremoso | Geladinhos Gourmet" },
+      { name: "author", content: "Geladinhos Gourmet" },
       { property: "og:type", content: "website" },
-      { property: "og:site_name", content: "Guia Certo" },
+      { property: "og:site_name", content: "Geladinhos Gourmet" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [
@@ -123,7 +123,7 @@ document.addEventListener("click", function (e) {
   if (t && typeof window.fbq === "function") {
     try {
       window.fbq("track", "InitiateCheckout", {
-        content_name: "Geladinho Cremoso do Zero",
+        content_name: "Geladinho Cremoso",
         content_type: "product",
         value: 9.90,
         currency: "BRL"

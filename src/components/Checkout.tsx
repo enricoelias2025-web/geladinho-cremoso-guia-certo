@@ -30,7 +30,7 @@ export function CheckoutButton({ children, className = "" }: { children?: ReactN
       rel="noopener"
       className={`botao-checkout flex min-h-14 w-full items-center justify-center rounded-xl bg-cta px-6 py-3 text-center text-lg font-bold text-primary-foreground shadow-soft transition-colors hover:bg-cta-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-petroleo sm:w-auto ${className}`}
     >
-      {children ?? "QUERO O GELADINHO CREMOSO DO ZERO"}
+      {children ?? "QUERO O GELADINHO CREMOSO →"}
     </a>
   );
 }

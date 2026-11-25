@@ -186,3 +186,12 @@
   body { font-family: var(--font-sans); line-height: 1.6; overflow-x: hidden; }
   h1, h2, h3 { color: var(--color-petroleo); font-weight: 700; line-height: 1.2; }
 }
+
+@utility shadow-forte {
+  box-shadow: 0 14px 30px -10px color-mix(in oklab, var(--cta, var(--coral)) 70%, transparent);
+}
+@keyframes pulso-cta { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.03); } }
+@utility pulso-cta {
+  animation: pulso-cta 2.4s ease-in-out infinite;
+  @media (prefers-reduced-motion: reduce) { animation: none; }
+}

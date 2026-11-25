@@ -1,20 +1,22 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
-import { Check, X, ChevronDown, Wallet, Gem, Timer, ShieldCheck, ShoppingCart, Mail, Download } from "lucide-react";
+import { Check, ChevronDown, Lock, ShieldCheck, Zap, X, ArrowRight } from "lucide-react";
 import { CheckoutButton } from "@/components/Checkout";
-import logo from "@/assets/logo.png.asset.json";
-import img1 from "@/assets/img1.png.asset.json";
-import img2 from "@/assets/img2.png.asset.json";
-import img3 from "@/assets/img3.png.asset.json";
-import img4 from "@/assets/img4.png.asset.json";
-import img5 from "@/assets/img5.png.asset.json";
-import bonusSobremesas from "@/assets/bonus-sobremesas-festivas.png.asset.json";
-import bonusPanetones from "@/assets/bonus-panetones-gourmet.png.asset.json";
+import logo from "@/assets/logo-gg.png.asset.json";
+import mockup from "@/assets/mockup.png.asset.json";
+import r1 from "@/assets/receita-1.png.asset.json";
+import r2 from "@/assets/receita-2.png.asset.json";
+import r3 from "@/assets/receita-3.png.asset.json";
+import r4 from "@/assets/receita-4.png.asset.json";
+import r5 from "@/assets/receita-5.png.asset.json";
+import r6 from "@/assets/receita-6.png.asset.json";
+import capa1 from "@/assets/capa-bonus-1.avif.asset.json";
+import capa2 from "@/assets/capa-bonus-2.webp.asset.json";
 
-const TITLE = "Geladinho Cremoso do Zero | Guia Certo";
+const TITLE = "Geladinho Cremoso | Geladinhos Gourmet";
 const DESC = "E-book com 40 receitas de geladinho gourmet, custo por unidade e preço de venda sugerido. Acesso imediato.";
-const OG_IMAGE = "https://id-preview--263683d9-d40d-448c-bc2d-253a277b1300.lovable.app" + img1.url;
-const CTA = "QUERO O GELADINHO CREMOSO DO ZERO";
+const OG_IMAGE = "https://geladinho-cremoso-guia-certo.lovable.app" + mockup.url;
+const CTA = "QUERO O GELADINHO CREMOSO";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -26,6 +28,7 @@ export const Route = createFileRoute("/")({
       { property: "og:type", content: "website" },
       { property: "og:image", content: OG_IMAGE },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: TITLE },
       { name: "twitter:image", content: OG_IMAGE },
     ],
   }),
@@ -45,36 +48,20 @@ function Container({ children, className = "" }: { children: React.ReactNode; cl
   return <div className={`mx-auto max-w-6xl px-5 ${className}`}>{children}</div>;
 }
 
-const Img = ({ src, alt, eager = false, className = "" }: { src: string; alt: string; eager?: boolean; className?: string }) => (
-  <img
-    src={src}
-    alt={alt}
-    width={1024}
-    height={1536}
-    loading={eager ? "eager" : "lazy"}
-    fetchPriority={eager ? "high" : "auto"}
-    decoding={eager ? "sync" : "async"}
-    className={`w-full rounded-3xl object-cover shadow-card ${className}`}
-  />
-);
+const Arrow = () => <ArrowRight className="ml-2 h-5 w-5 shrink-0" aria-hidden />;
+
+const pages = [
+  [r1.url, "Página do e-book com a receita de Cheesecake de Frutas Vermelhas"],
+  [r2.url, "Página do e-book com a receita de Crème Brûlée"],
+  [r3.url, "Página do e-book com a receita de Mousse de Maracujá Gourmet"],
+  [r4.url, "Página do e-book com a receita de Pistache Cremoso"],
+  [r5.url, "Página do e-book com a receita de Morango Cremoso"],
+  [r6.url, "Página do e-book com mais uma receita de geladinho"],
+] as const;
 
 const bonuses = [
-  {
-    title: "Bônus 1 — Sobremesas Festivas",
-    description: "Receitas de sobremesas geladas para as festas de fim de ano.",
-    image: bonusSobremesas.url,
-    alt: "Taças de sobremesa festiva com creme, frutas vermelhas, mirtilos e biscoitos em formato de estrela",
-    width: 1136,
-    height: 1408,
-  },
-  {
-    title: "Bônus 2 — Panetones Gourmet",
-    description: "Receitas de panetones recheados para as encomendas de fim de ano.",
-    image: bonusPanetones.url,
-    alt: "Panetone gourmet com gotas de chocolate e uma fatia recheada com creme de chocolate",
-    width: 1024,
-    height: 1536,
-  },
+  { title: "Bônus 1 — Sobremesas Festivas", description: "Receitas de sobremesas geladas para as festas de fim de ano.", image: capa1.url, alt: "Capa do Bônus 1: Sobremesas Festivas", w: 512, h: 800 },
+  { title: "Bônus 2 — Panetones Gourmet", description: "Receitas de panetones recheados para as encomendas de fim de ano.", image: capa2.url, alt: "Capa do Bônus 2: Panetones Gourmet", w: 512, h: 512 },
 ];
 
 const faqs = [
@@ -84,13 +71,36 @@ const faqs = [
   ["Funciona no celular?", "Sim. O PDF abre no celular, no tablet e no computador."],
   ["Posso vender os geladinhos?", "Sim, as receitas podem ser usadas para consumo próprio e para venda. Se for vender, confira as regras de vigilância sanitária da sua cidade."],
   ["E se eu não gostar?", "Você tem 7 dias de garantia. É só pedir o reembolso pela plataforma de pagamento."],
+  ["Para quem NÃO é este material?", "Para quem espera aulas em vídeo (é um e-book em PDF) ou busca promessa de dinheiro fácil. Os resultados dependem de cada pessoa."],
 ];
+
+function SeloGarantia() {
+  const n = 24, teeth: string[] = [];
+  for (let i = 0; i < n * 2; i++) {
+    const a = (Math.PI * i) / n, rad = i % 2 ? 54 : 60;
+    teeth.push(`${60 + rad * Math.cos(a)},${60 + rad * Math.sin(a)}`);
+  }
+  return (
+    <svg viewBox="0 0 120 120" className="mx-auto h-32 w-32" role="img" aria-label="Selo de garantia de 7 dias">
+      <polygon points={teeth.join(" ")} className="fill-petroleo" />
+      <circle cx="60" cy="60" r="47" className="fill-coral" />
+      <circle cx="60" cy="60" r="40" className="fill-background" />
+      <defs><path id="arcTop" d="M 26 60 A 34 34 0 0 1 94 60" /></defs>
+      <text className="fill-petroleo" fontSize="9" fontWeight="700" letterSpacing="2"><textPath href="#arcTop" startOffset="50%" textAnchor="middle">GARANTIA</textPath></text>
+      <text x="60" y="78" textAnchor="middle" className="fill-coral" fontSize="40" fontWeight="800">7</text>
+      <text x="60" y="92" textAnchor="middle" className="fill-petroleo" fontSize="9" fontWeight="700">DIAS</text>
+    </svg>
+  );
+}
 
 function Index() {
   const heroRef = useRef<HTMLElement>(null);
   const offerRef = useRef<HTMLElement>(null);
+  const trackRef = useRef<HTMLDivElement>(null);
   const [pastHero, setPastHero] = useState(false);
   const [offerVisible, setOfferVisible] = useState(false);
+  const [slide, setSlide] = useState(0);
+  const [zoom, setZoom] = useState<number | null>(null);
   const viewContentTracked = useRef(false);
 
   useEffect(() => {
@@ -104,100 +114,82 @@ function Index() {
         const fbq = (window as Window & { fbq?: (...args: unknown[]) => void }).fbq;
         if (typeof fbq === "function") {
           viewContentTracked.current = true;
-          fbq("track", "ViewContent", {
-            content_name: "Geladinho Cremoso do Zero",
-            content_type: "product",
-            value: 9.9,
-            currency: "BRL",
-          });
+          fbq("track", "ViewContent", { content_name: "Geladinho Cremoso", content_type: "product", value: 9.9, currency: "BRL" });
         }
       }
     });
     ioH.observe(h); ioO.observe(o);
     return () => { ioH.disconnect(); ioO.disconnect(); };
   }, []);
+
+  useEffect(() => {
+    if (zoom === null) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setZoom(null);
+    window.addEventListener("keydown", onKey);
+    document.body.style.overflow = "hidden";
+    return () => { window.removeEventListener("keydown", onKey); document.body.style.overflow = ""; };
+  }, [zoom]);
+
+  const onScroll = () => {
+    const t = trackRef.current;
+    if (!t || !t.firstElementChild) return;
+    const w = (t.firstElementChild as HTMLElement).offsetWidth + 16;
+    setSlide(Math.min(pages.length - 1, Math.round(t.scrollLeft / w)));
+  };
+  const goTo = (i: number) => {
+    const t = trackRef.current;
+    const el = t?.children[i] as HTMLElement | undefined;
+    if (t && el) t.scrollTo({ left: el.offsetLeft - t.offsetLeft, behavior: "smooth" });
+  };
+
   const showBar = pastHero && !offerVisible;
+  const zoomed = zoom !== null ? pages[zoom] : undefined;
 
   return (
     <div className="text-foreground">
       <main>
-        {/* 2 HERO */}
-        <section ref={heroRef} className="bg-rosa pb-10 pt-5 sm:pt-6 lg:py-12">
-          <Container className="grid items-center gap-8 lg:grid-cols-2 lg:gap-14">
-            <Img src={img1.url} alt="Geladinhos cremosos de vários sabores em saquinhos, sobre uma tigela com gelo" eager className="order-2 aspect-[4/5] lg:order-1 lg:aspect-[3/4]" />
-            <div className="order-1 lg:order-2">
-              <span className="inline-block rounded-full bg-background px-4 py-1.5 text-sm font-semibold text-petroleo">E-book em PDF • Acesso imediato</span>
-              <h1 className="mt-4 text-3xl sm:text-4xl lg:text-5xl">Geladinho Cremoso do Zero: 40 receitas com custo e preço de venda</h1>
-              <p className="mt-4 text-lg">Aprenda a fazer geladinho gourmet cremoso em casa e saiba quanto cobrar por cada saquinho.</p>
-              <ul className="mt-6 space-y-3">
-                <CheckItem>40 receitas com ingredientes e modo de preparo</CheckItem>
-                <CheckItem>Custo por unidade, rendimento e preço de venda sugerido</CheckItem>
-                <CheckItem>A fórmula para refazer a conta com os seus preços</CheckItem>
-                <CheckItem>2 bônus: Sobremesas Festivas e Panetones Gourmet</CheckItem>
-              </ul>
-              <div className="mt-7 rounded-2xl border border-border bg-background p-6 text-center shadow-card">
-                <p className="text-5xl font-bold text-petroleo">R$ 9,90</p>
-                <p className="mt-1 font-semibold">pagamento único</p>
-                <p className="mt-1 text-sm text-muted-foreground">Acesso imediato por e-mail • Garantia de 7 dias</p>
-                <CheckoutButton className="mt-5 sm:w-full" />
-                <p className="mt-3 text-sm text-muted-foreground">Compra segura. Você recebe o PDF por e-mail logo após a confirmação do pagamento.</p>
-              </div>
-            </div>
+        {/* HERO */}
+        <section ref={heroRef} className="bg-rosa pb-12 pt-6 lg:pt-12">
+          <Container className="max-w-3xl text-center">
+            <span className="inline-block rounded-full bg-background px-4 py-1.5 text-sm font-semibold text-petroleo">E-book em PDF • Renda extra em casa</span>
+            <h1 className="mt-4 text-[2rem] font-bold leading-tight sm:text-5xl lg:text-6xl">
+              40 Receitas de<br />
+              <span className="text-coral">Geladinho Gourmet</span><br />
+              para Fazer Renda Extra<br />
+              em Casa<br />
+              + Bônus
+            </h1>
+            <p className="mx-auto mt-4 max-w-xl text-lg">Para quem quer fazer geladinho gourmet cremoso em casa, sem errar a receita e sabendo quanto cobrar por cada um.</p>
+            <img src={mockup.url} alt="Mockup do e-book Geladinho Cremoso com os dois bônus, páginas de receitas, certificado e geladinhos" width={1536} height={1024} loading="eager" fetchPriority="high" decoding="sync" className="mt-6 w-full rounded-3xl" />
+            <CheckoutButton className="mt-6 sm:w-full sm:max-w-xl">{CTA} <Arrow /></CheckoutButton>
+            <p className="mt-3 font-semibold text-petroleo">R$ 9,90 • pagamento único • Garantia de 7 dias</p>
+            <p className="mt-1 text-sm text-muted-foreground">Você recebe o PDF por e-mail logo após a confirmação do pagamento.</p>
           </Container>
         </section>
 
-        {/* 3 POR QUE */}
-        <section className="py-16">
-          <Container>
-            <h2 className="text-center text-3xl sm:text-4xl">Por que geladinho gourmet?</h2>
-            <div className="mt-10 grid items-center gap-8 lg:grid-cols-[2fr_3fr]">
-              <Img src={img2.url} alt="Mão segurando um geladinho de chocolate mordido, mostrando o recheio cremoso" className="aspect-square lg:aspect-[4/5]" />
-              <div className="space-y-4">
-                {[
-                  [Wallet, "Dá para começar com pouco", "Você usa a geladeira, o freezer, o liquidificador e a panela da sua casa. Não precisa de equipamento industrial."],
-                  [Gem, "Tem valor percebido", "O geladinho cremoso, com recheio e cobertura, costuma ser vendido por mais do que o geladinho comum de suco."],
-                  [Timer, "Produção simples e rápida", "Você prepara, congela e tem o produto pronto para consumo no dia seguinte."],
-                ].map(([Icon, t, d]) => {
-                  const I = Icon as typeof Wallet;
-                  return (
-                    <div key={t as string} className="flex gap-4 rounded-2xl border border-border bg-background p-5 shadow-card">
-                      <I className="h-8 w-8 shrink-0 text-coral" aria-hidden />
-                      <div>
-                        <h3 className="text-xl">{t as string}</h3>
-                        <p className="mt-1">{d as string}</p>
-                      </div>
-                    </div>
-                  );
-                })}
-                <p className="text-sm text-muted-foreground">Os resultados dependem da sua produção, do seu preço e das suas vendas. Este material não garante ganhos.</p>
-              </div>
-            </div>
-          </Container>
-        </section>
-
-        {/* 4 O QUE RECEBE */}
-        <section className="bg-creme py-16">
+        {/* DENTRO DO MATERIAL */}
+        <section className="bg-rosa pb-16 pt-4">
           <Container>
             <h2 className="text-center text-3xl sm:text-4xl">Veja o que tem dentro do material</h2>
-            <div className="mt-10 space-y-10">
-              {[
-                [img3.url, "Geladinhos de vários sabores e cores lado a lado: morango, maracujá, chocolate, limão, coco e açaí", "40 receitas de geladinho gourmet", "Receitas de frutas, cremosos de leite, chocolates e recheados, passo a passo, para você escolher por onde começar."],
-                [img4.url, "Ingredientes para geladinho sobre fundo rosa: leite, leite condensado, morangos, chocolate, cacau em pó e coco ralado", "Ingredientes e modo de preparo", "Cada receita traz a lista de ingredientes e o modo de preparo, em linguagem simples, mesmo para quem nunca fez geladinho."],
-                [img5.url, "Caixa térmica de isopor cheia de geladinhos de vários sabores prontos para venda", "Custo, rendimento e preço de venda", "Uma tabela com o custo por unidade, o rendimento e o preço de venda sugerido, e a fórmula para você refazer a conta com os preços da sua cidade."],
-              ].map(([src, alt, t, d]) => (
-                <div key={t} className="grid items-center gap-6 md:grid-cols-[2fr_3fr] md:gap-10">
-                  <Img src={src!} alt={alt!} className="aspect-[4/3]" />
-                  <div>
-                    <h3 className="text-2xl">{t}</h3>
-                    <p className="mt-2">{d}</p>
-                  </div>
-                </div>
+            <p className="mx-auto mt-3 max-w-2xl text-center">Cada receita traz ingredientes, modo de preparo, rendimento e dica de venda, em linguagem simples.</p>
+            <div ref={trackRef} onScroll={onScroll} className="-mx-5 mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 [scrollbar-width:none] md:mx-0 md:grid md:grid-cols-3 md:gap-6 md:overflow-visible md:px-0 [&::-webkit-scrollbar]:hidden">
+              {pages.map(([src, alt], i) => (
+                <button key={src} type="button" onClick={() => setZoom(i)} aria-label={`Ampliar: ${alt}`} className="w-[78%] shrink-0 snap-start md:w-auto">
+                  <img src={src} alt={alt} width={512} height={800} loading="lazy" decoding="async" className="w-full rounded-2xl shadow-card" />
+                </button>
               ))}
             </div>
+            <div className="mt-4 flex justify-center gap-2 md:hidden">
+              {pages.map((_, i) => (
+                <button key={i} type="button" onClick={() => goTo(i)} aria-label={`Ir para a página ${i + 1}`} className={`h-2.5 rounded-full transition-all ${slide === i ? "w-6 bg-coral" : "w-2.5 bg-petroleo/30"}`} />
+              ))}
+            </div>
+            <p className="mt-4 text-center text-sm text-muted-foreground">Exemplos de páginas do e-book. O material completo vem em PDF.</p>
+            <div className="mt-6 flex justify-center"><CheckoutButton>{CTA} <Arrow /></CheckoutButton></div>
           </Container>
         </section>
 
-        {/* 5 EXEMPLO */}
+        {/* EXEMPLO */}
         <section className="py-16">
           <Container className="max-w-2xl">
             <h2 className="text-center text-3xl sm:text-4xl">Exemplo de como a conta funciona</h2>
@@ -221,109 +213,83 @@ function Index() {
               </table>
             </div>
             <p className="mt-3 text-center text-sm text-muted-foreground">Exemplo ilustrativo. Os preços variam por cidade, marca e fornecedor.</p>
-            <div className="mt-8 flex justify-center"><CheckoutButton /></div>
+            <p className="mt-1 text-center text-sm text-muted-foreground">Os resultados dependem da sua produção, do seu preço e das suas vendas. Este material não garante ganhos.</p>
+            <div className="mt-8 flex justify-center"><CheckoutButton>{CTA} <Arrow /></CheckoutButton></div>
           </Container>
         </section>
 
-        {/* 6 BÔNUS */}
+        {/* BÔNUS */}
         <section className="bg-rosa py-16">
           <Container className="max-w-4xl">
             <h2 className="text-center text-3xl sm:text-4xl">Você ainda leva 2 bônus</h2>
             <div className="mt-10 grid gap-6 md:grid-cols-2">
-              {bonuses.map((bonus) => (
-                <div key={bonus.title} className="rounded-2xl border border-border bg-background p-5 shadow-card">
-                  <img
-                    src={bonus.image}
-                    alt={bonus.alt}
-                    width={bonus.width}
-                    height={bonus.height}
-                    loading="lazy"
-                    decoding="async"
-                    className="aspect-[4/5] w-full rounded-xl object-cover"
-                  />
-                  <h3 className="mt-4 text-xl">{bonus.title}</h3>
-                  <p className="mt-1">{bonus.description}</p>
+              {bonuses.map((b) => (
+                <div key={b.title} className="flex flex-col rounded-2xl border border-border bg-background p-5 shadow-card">
+                  <div className="flex flex-1 items-center justify-center">
+                    <img src={b.image} alt={b.alt} width={b.w} height={b.h} loading="lazy" decoding="async" className="max-h-[480px] w-auto max-w-full rounded-xl object-contain shadow-card" />
+                  </div>
+                  <h3 className="mt-4 text-xl">{b.title}</h3>
+                  <p className="mt-1">{b.description}</p>
                 </div>
               ))}
             </div>
-            <div className="mt-8 flex justify-center"><CheckoutButton /></div>
+            <div className="mt-8 flex justify-center"><CheckoutButton>{CTA} <Arrow /></CheckoutButton></div>
           </Container>
         </section>
 
-        {/* 7 COMO RECEBO */}
-        <section className="py-16">
+        {/* PLANO */}
+        <section ref={offerRef} className="py-16">
           <Container>
-            <h2 className="text-center text-3xl sm:text-4xl">Como recebo</h2>
-            <ol className="mt-10 grid gap-6 md:grid-cols-3">
-              {[
-                [ShoppingCart, "1. Faça o pedido", "Clique no botão e finalize a compra na página segura."],
-                [Mail, "2. Receba por e-mail", "Assim que o pagamento for confirmado, você recebe o acesso ao PDF no e-mail cadastrado."],
-                [Download, "3. Baixe e guarde", "Abra no celular, tablet ou computador, quando quiser. Pagamento único, sem mensalidade."],
-              ].map(([Icon, t, d]) => {
-                const I = Icon as typeof Mail;
-                return (
-                  <li key={t as string} className="rounded-2xl border border-border bg-creme p-6">
-                    <I className="h-8 w-8 text-coral" aria-hidden />
-                    <h3 className="mt-3 text-xl">{t as string}</h3>
-                    <p className="mt-1">{d as string}</p>
-                  </li>
-                );
-              })}
-            </ol>
-          </Container>
-        </section>
-
-        {/* 8 PARA QUEM */}
-        <section className="bg-creme py-16">
-          <Container className="max-w-3xl">
-            <h2 className="text-3xl sm:text-4xl">Para quem é este material</h2>
-            <ul className="mt-6 space-y-3">
-              <CheckItem>Para quem nunca fez geladinho gourmet e quer começar do jeito certo.</CheckItem>
-              <CheckItem>Para quem já faz e quer calcular o preço de venda com mais segurança.</CheckItem>
-              <CheckItem>Para quem quer fazer em casa, para a família e os amigos.</CheckItem>
-            </ul>
-            <h3 className="mt-10 text-2xl">Não é para quem:</h3>
-            <ul className="mt-4 space-y-3">
-              {["Espera aulas em vídeo. É um e-book em PDF.", "Busca promessa de dinheiro fácil. Os resultados dependem de cada pessoa."].map((t) => (
-                <li key={t} className="flex gap-3">
-                  <X className="mt-1 h-5 w-5 shrink-0 text-petroleo" strokeWidth={3} aria-hidden />
-                  <span>{t}</span>
-                </li>
-              ))}
-            </ul>
-          </Container>
-        </section>
-
-        {/* 9 GARANTIA */}
-        <section className="py-16">
-          <Container className="max-w-2xl text-center">
-            <ShieldCheck className="mx-auto h-16 w-16 text-coral" aria-hidden />
-            <h2 className="mt-4 text-3xl sm:text-4xl">Garantia de 7 dias</h2>
-            <p className="mt-4">Se o material não for o que você esperava, peça o reembolso em até 7 dias após a compra, pela plataforma de pagamento.</p>
-          </Container>
-        </section>
-
-        {/* 10 OFERTA */}
-        <section ref={offerRef} className="bg-rosa py-16">
-          <Container className="max-w-lg">
-            <h2 className="text-center text-3xl sm:text-4xl">Pronto para começar?</h2>
-            <div className="mt-8 rounded-3xl border border-border bg-background p-7 text-center shadow-card">
-              <h3 className="text-2xl">Geladinho Cremoso do Zero</h3>
-              <ul className="mx-auto mt-5 w-fit space-y-2 text-left">
-                <CheckItem>40 receitas</CheckItem>
-                <CheckItem>Custo, rendimento e preço de venda</CheckItem>
-                <CheckItem>Bônus 1: Sobremesas Festivas</CheckItem>
-                <CheckItem>Bônus 2: Panetones Gourmet</CheckItem>
-              </ul>
-              <p className="mt-6 text-5xl font-bold text-petroleo">R$ 9,90</p>
-              <p className="mt-1 font-semibold">pagamento único</p>
-              <CheckoutButton className="mt-6 sm:w-full" />
+            <h2 className="text-center text-3xl sm:text-4xl">Tudo o que você recebe</h2>
+            <div className="relative mx-auto mt-12 max-w-[960px] rounded-[2rem] border-4 border-petroleo bg-background p-6 shadow-card sm:p-10">
+              <span className="absolute -top-4 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-coral px-5 py-1.5 text-sm font-bold tracking-wide text-primary-foreground">OFERTA COMPLETA</span>
+              <div className="grid gap-8 md:grid-cols-2 md:items-center">
+                <div className="contents md:block">
+                  <img src={mockup.url} alt="Mockup do e-book Geladinho Cremoso com os bônus" width={1536} height={1024} loading="lazy" decoding="async" className="order-1 w-full rounded-2xl" />
+                  <div className="order-3 text-center md:mt-6">
+                    <p className="text-6xl font-bold text-petroleo">R$ 9,90</p>
+                    <p className="mt-1 font-semibold">pagamento único, sem mensalidade</p>
+                  </div>
+                </div>
+                <div className="order-2 space-y-5">
+                  {[
+                    ["PRODUTO PRINCIPAL", ["E-book com 40 receitas de geladinho gourmet cremoso", "Ingredientes e modo de preparo de cada receita", "Custo, rendimento e preço de venda sugerido", "A fórmula para refazer a conta com os seus preços"]],
+                    ["BÔNUS INCLUÍDOS", ["Bônus 1: Sobremesas Festivas", "Bônus 2: Panetones Gourmet"]],
+                    ["EXTRAS", ["Certificado de participação (simbólico, sem valor oficial)", "Acesso imediato por e-mail, em PDF", "Garantia de 7 dias"]],
+                  ].map(([g, items]) => (
+                    <div key={g as string}>
+                      <p className="text-sm font-bold tracking-wide text-petroleo">{g as string}</p>
+                      <ul className="mt-2 space-y-2">{(items as string[]).map((t) => <CheckItem key={t}>{t}</CheckItem>)}</ul>
+                    </div>
+                  ))}
+                </div>
+                <div className="order-4 md:col-span-2">
+                  <CheckoutButton className="pulso-cta shadow-forte sm:w-full"><Lock className="mr-2 h-5 w-5 shrink-0" aria-hidden />QUERO O GELADINHO CREMOSO AGORA <Arrow /></CheckoutButton>
+                  <ul className="mt-4 flex flex-wrap justify-center gap-x-5 gap-y-2 text-sm font-medium text-petroleo">
+                    <li className="flex items-center gap-1.5"><Lock className="h-4 w-4 text-coral" aria-hidden />Compra segura</li>
+                    <li className="flex items-center gap-1.5"><Zap className="h-4 w-4 text-coral" aria-hidden />Acesso imediato</li>
+                    <li className="flex items-center gap-1.5"><ShieldCheck className="h-4 w-4 text-coral" aria-hidden />Garantia de 7 dias</li>
+                  </ul>
+                </div>
+              </div>
             </div>
           </Container>
         </section>
 
-        {/* 11 FAQ */}
-        <section className="py-16">
+        {/* GARANTIA */}
+        <section className="pb-16">
+          <Container className="max-w-2xl">
+            <div className="rounded-[2rem] border-4 border-petroleo bg-background p-7 text-center shadow-card sm:p-10">
+              <SeloGarantia />
+              <h2 className="mt-4 text-3xl sm:text-4xl">Garantia de <span className="text-coral">7 Dias</span></h2>
+              <p className="mt-4">Se o material não for o que você esperava, peça o reembolso em até 7 dias após a compra, pela plataforma de pagamento. Devolvemos o valor pago.</p>
+              <CheckoutButton className="mt-6 sm:w-full"><Lock className="mr-2 h-5 w-5 shrink-0" aria-hidden />COMPRAR COM SEGURANÇA</CheckoutButton>
+            </div>
+          </Container>
+        </section>
+
+        {/* FAQ */}
+        <section className="bg-creme py-16">
           <Container className="max-w-3xl">
             <h2 className="text-center text-3xl sm:text-4xl">Perguntas frequentes</h2>
             <div className="mt-8 space-y-3">
@@ -337,29 +303,33 @@ function Index() {
                 </details>
               ))}
             </div>
+            <p className="mt-8 text-center">Dúvidas? Fale com a gente: <a href="mailto:enricoelias2025@gmail.com" className="break-all font-semibold text-petroleo underline">enricoelias2025@gmail.com</a></p>
           </Container>
         </section>
       </main>
 
-      {/* 12 RODAPÉ */}
-      <footer className="border-t border-border bg-creme py-10 pb-28 md:pb-10">
+      <footer className="border-t border-border bg-background py-10 pb-28 md:pb-10">
         <Container className="space-y-4 text-center text-sm">
-          <img src={logo.url} alt="Guia Certo" width={1493} height={309} loading="lazy" className="mx-auto h-8 w-auto" />
-          <p><a href="mailto:henricoelias2025@gmail.com" className="break-all font-semibold text-petroleo underline">henricoelias2025@gmail.com</a></p>
+          <img src={logo.url} alt="Geladinhos Gourmet" width={1672} height={941} loading="lazy" className="mx-auto h-14 w-64 object-cover" />
           <p className="flex justify-center gap-6">
             <Link to="/termos" className="font-semibold text-petroleo underline">Termos de uso</Link>
             <Link to="/privacidade" className="font-semibold text-petroleo underline">Política de privacidade</Link>
           </p>
           <p className="mx-auto max-w-2xl text-muted-foreground">Este é um material digital educativo. Não garantimos ganhos financeiros; os resultados variam de pessoa para pessoa. Este site não faz parte do Facebook nem da Meta.</p>
-          <p className="text-muted-foreground">© 2026 Guia Certo. Todos os direitos reservados.</p>
+          <p className="text-muted-foreground">© 2026 Geladinhos Gourmet. Todos os direitos reservados.</p>
         </Container>
       </footer>
 
-      {/* Barra fixa (celular) */}
-      <div
-        aria-hidden={!showBar}
-        className={`fixed inset-x-0 bottom-0 z-50 border-t border-border bg-background p-3 transition-transform duration-300 md:hidden ${showBar ? "translate-y-0" : "pointer-events-none translate-y-full"}`}
-      >
+      {zoomed && (
+        <div role="dialog" aria-modal="true" aria-label="Página ampliada" className="fixed inset-0 z-[60] flex items-center justify-center bg-foreground/90 p-4" onClick={() => setZoom(null)}>
+          <button type="button" onClick={() => setZoom(null)} aria-label="Fechar" className="absolute right-4 top-4 rounded-full bg-background p-2 text-petroleo shadow-card">
+            <X className="h-6 w-6" />
+          </button>
+          <img src={zoomed[0]} alt={zoomed[1]} className="max-h-full max-w-full rounded-xl object-contain" onClick={(e) => e.stopPropagation()} />
+        </div>
+      )}
+
+      <div aria-hidden={!showBar} className={`fixed inset-x-0 bottom-0 z-50 border-t border-border bg-background p-3 transition-transform duration-300 md:hidden ${showBar ? "translate-y-0" : "pointer-events-none translate-y-full"}`}>
         <CheckoutButton className="text-base">{CTA} – R$ 9,90</CheckoutButton>
       </div>
     </div>
