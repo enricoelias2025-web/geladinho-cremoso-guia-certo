@@ -157,12 +157,12 @@
 :root {
   --background: oklch(1 0 0);
   --foreground: oklch(0.27 0 0);
-  --petroleo: oklch(0.39 0.06 222);
-  --coral: oklch(0.7 0.15 24);
-  --cta: oklch(0.6 0.19 27);
-  --cta-hover: oklch(0.54 0.18 27);
-  --rosa: oklch(0.97 0.015 5);
-  --creme: oklch(0.985 0.015 75);
+  --petroleo: oklch(0.39931127 0.05800696 224.95173338);
+  --coral: oklch(0.69961930 0.16130901 24.33356345);
+  --cta: oklch(0.60061449 0.18565200 26.65697051);
+  --cta-hover: oklch(0.54904790 0.17361155 26.70053451);
+  --rosa: oklch(0.96968722 0.01531405 7.48065045);
+  --creme: oklch(0.98235323 0.01298503 71.33353402);
   --primary: var(--cta);
   --primary-foreground: oklch(1 0 0);
   --muted-foreground: oklch(0.45 0 0);

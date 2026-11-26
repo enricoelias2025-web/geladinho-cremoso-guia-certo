@@ -9,6 +9,8 @@ export const Route = createFileRoute("/termos")({
       { property: "og:title", content: "Termos de uso | Geladinhos Gourmet" },
       { property: "og:description", content: "Termos de uso do e-book Geladinho Cremoso, da Geladinhos Gourmet." },
       { property: "og:type", content: "article" },
+      { name: "twitter:card", content: "summary" },
+      { name: "twitter:title", content: "Termos de uso | Geladinhos Gourmet" },
     ],
   }),
   component: () => (

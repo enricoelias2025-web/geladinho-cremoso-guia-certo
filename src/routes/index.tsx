@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { Check, ChevronDown, Lock, ShieldCheck, Zap, X, ArrowRight } from "lucide-react";
 import { CheckoutButton } from "@/components/Checkout";
+import { Button } from "@/components/ui/button";
 import logo from "@/assets/logo-gg.png.asset.json";
 import mockup from "@/assets/mockup.png.asset.json";
 import r1 from "@/assets/receita-1.png.asset.json";
@@ -48,7 +49,7 @@ function Container({ children, className = "" }: { children: React.ReactNode; cl
   return <div className={`mx-auto max-w-6xl px-5 ${className}`}>{children}</div>;
 }
 
-const Arrow = () => <ArrowRight className="ml-2 h-5 w-5 shrink-0" aria-hidden />;
+const Arrow = () => <ArrowRight className="ml-2 inline-block h-5 w-5 align-middle" aria-hidden />;
 
 const pages = [
   [r1.url, "Página do e-book com a receita de Cheesecake de Frutas Vermelhas"],
@@ -174,14 +175,14 @@ function Index() {
             <p className="mx-auto mt-3 max-w-2xl text-center">Cada receita traz ingredientes, modo de preparo, rendimento e dica de venda, em linguagem simples.</p>
             <div ref={trackRef} onScroll={onScroll} className="-mx-5 mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 [scrollbar-width:none] md:mx-0 md:grid md:grid-cols-3 md:gap-6 md:overflow-visible md:px-0 [&::-webkit-scrollbar]:hidden">
               {pages.map(([src, alt], i) => (
-                <button key={src} type="button" onClick={() => setZoom(i)} aria-label={`Ampliar: ${alt}`} className="w-[78%] shrink-0 snap-start md:w-auto">
+                <Button variant="ghost" key={src} type="button" onClick={() => setZoom(i)} aria-label={`Ampliar: ${alt}`} className="h-auto w-[78%] shrink-0 snap-start p-0 md:w-auto">
                   <img src={src} alt={alt} width={512} height={800} loading="lazy" decoding="async" className="w-full rounded-2xl shadow-card" />
-                </button>
+                </Button>
               ))}
             </div>
             <div className="mt-4 flex justify-center gap-2 md:hidden">
               {pages.map((_, i) => (
-                <button key={i} type="button" onClick={() => goTo(i)} aria-label={`Ir para a página ${i + 1}`} className={`h-2.5 rounded-full transition-all ${slide === i ? "w-6 bg-coral" : "w-2.5 bg-petroleo/30"}`} />
+                <Button variant="ghost" key={i} type="button" onClick={() => goTo(i)} aria-label={`Ir para a página ${i + 1}`} aria-pressed={slide === i} className={`h-6 w-6 p-0 rounded-full`}><span className={`h-2.5 rounded-full transition-all ${slide === i ? "w-6 bg-coral" : "w-2.5 bg-petroleo/30"}`} /></Button>
               ))}
             </div>
             <p className="mt-4 text-center text-sm text-muted-foreground">Exemplos de páginas do e-book. O material completo vem em PDF.</p>
@@ -264,7 +265,7 @@ function Index() {
                   ))}
                 </div>
                 <div className="order-4 md:col-span-2">
-                  <CheckoutButton className="pulso-cta shadow-forte sm:w-full"><Lock className="mr-2 h-5 w-5 shrink-0" aria-hidden />QUERO O GELADINHO CREMOSO AGORA <Arrow /></CheckoutButton>
+                  <CheckoutButton className="pulso-cta shadow-forte sm:w-full"><Lock className="mr-2 inline-block h-5 w-5 align-middle" aria-hidden />QUERO O GELADINHO CREMOSO AGORA <Arrow /></CheckoutButton>
                   <ul className="mt-4 flex flex-wrap justify-center gap-x-5 gap-y-2 text-sm font-medium text-petroleo">
                     <li className="flex items-center gap-1.5"><Lock className="h-4 w-4 text-coral" aria-hidden />Compra segura</li>
                     <li className="flex items-center gap-1.5"><Zap className="h-4 w-4 text-coral" aria-hidden />Acesso imediato</li>
@@ -283,7 +284,7 @@ function Index() {
               <SeloGarantia />
               <h2 className="mt-4 text-3xl sm:text-4xl">Garantia de <span className="text-coral">7 Dias</span></h2>
               <p className="mt-4">Se o material não for o que você esperava, peça o reembolso em até 7 dias após a compra, pela plataforma de pagamento. Devolvemos o valor pago.</p>
-              <CheckoutButton className="mt-6 sm:w-full"><Lock className="mr-2 h-5 w-5 shrink-0" aria-hidden />COMPRAR COM SEGURANÇA</CheckoutButton>
+              <CheckoutButton className="mt-6 sm:w-full"><Lock className="mr-2 inline-block h-5 w-5 align-middle" aria-hidden />COMPRAR COM SEGURANÇA</CheckoutButton>
             </div>
           </Container>
         </section>
@@ -303,7 +304,7 @@ function Index() {
                 </details>
               ))}
             </div>
-            <p className="mt-8 text-center">Dúvidas? Fale com a gente: <a href="mailto:enricoelias2025@gmail.com" className="break-all font-semibold text-petroleo underline">enricoelias2025@gmail.com</a></p>
+            <p className="mt-8 text-center">Dúvidas? Fale com a gente: <a href="mailto:enricoelias2025@gmail.com" className="inline-block max-w-full font-semibold text-petroleo underline">enricoelias2025@gmail.com</a></p>
           </Container>
         </section>
       </main>
@@ -322,9 +323,9 @@ function Index() {
 
       {zoomed && (
         <div role="dialog" aria-modal="true" aria-label="Página ampliada" className="fixed inset-0 z-[60] flex items-center justify-center bg-foreground/90 p-4" onClick={() => setZoom(null)}>
-          <button type="button" onClick={() => setZoom(null)} aria-label="Fechar" className="absolute right-4 top-4 rounded-full bg-background p-2 text-petroleo shadow-card">
+          <Button variant="outline" size="icon" autoFocus type="button" onClick={() => setZoom(null)} aria-label="Fechar" className="absolute right-4 top-4 rounded-full bg-background p-2 text-petroleo shadow-card">
             <X className="h-6 w-6" />
-          </button>
+          </Button>
           <img src={zoomed[0]} alt={zoomed[1]} className="max-h-full max-w-full rounded-xl object-contain" onClick={(e) => e.stopPropagation()} />
         </div>
       )}

@@ -9,6 +9,8 @@ export const Route = createFileRoute("/privacidade")({
       { property: "og:title", content: "Política de privacidade | Geladinhos Gourmet" },
       { property: "og:description", content: "Política de privacidade da Geladinhos Gourmet." },
       { property: "og:type", content: "article" },
+      { name: "twitter:card", content: "summary" },
+      { name: "twitter:title", content: "Política de privacidade | Geladinhos Gourmet" },
     ],
   }),
   component: () => (
