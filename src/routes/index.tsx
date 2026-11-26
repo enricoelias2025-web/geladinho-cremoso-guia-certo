@@ -11,8 +11,8 @@ import r3 from "@/assets/receita-3.png.asset.json";
 import r4 from "@/assets/receita-4.png.asset.json";
 import r5 from "@/assets/receita-5.png.asset.json";
 import r6 from "@/assets/receita-6.png.asset.json";
-import capa1 from "@/assets/capa-bonus-1.avif.asset.json";
-import capa2 from "@/assets/capa-bonus-2.webp.asset.json";
+import bonusSobremesas from "@/assets/bonus-sobremesas-festivas.png.asset.json";
+import bonusPanetones from "@/assets/bonus-panetones-gourmet.png.asset.json";
 
 const TITLE = "Geladinho Cremoso | Geladinhos Gourmet";
 const DESC = "E-book com 40 receitas de geladinho gourmet, custo por unidade e preço de venda sugerido. Acesso imediato.";
@@ -61,8 +61,8 @@ const pages = [
 ] as const;
 
 const bonuses = [
-  { title: "Bônus 1 — Sobremesas Festivas", description: "Receitas de sobremesas geladas para as festas de fim de ano.", image: capa1.url, alt: "Capa do Bônus 1: Sobremesas Festivas", w: 512, h: 800 },
-  { title: "Bônus 2 — Panetones Gourmet", description: "Receitas de panetones recheados para as encomendas de fim de ano.", image: capa2.url, alt: "Capa do Bônus 2: Panetones Gourmet", w: 512, h: 512 },
+  { title: "Bônus 1 — Sobremesas Festivas", description: "Receitas de sobremesas geladas para as festas de fim de ano.", image: bonusSobremesas.url, alt: "Capa do Bônus 1: Sobremesas Festivas", w: 512, h: 512 },
+  { title: "Bônus 2 — Panetones Gourmet", description: "Receitas de panetones recheados para as encomendas de fim de ano.", image: bonusPanetones.url, alt: "Capa do Bônus 2: Panetones Gourmet", w: 512, h: 512 },
 ];
 
 const faqs = [
@@ -227,7 +227,7 @@ function Index() {
               {bonuses.map((b) => (
                 <div key={b.title} className="flex flex-col rounded-2xl border border-border bg-background p-5 shadow-card">
                   <div className="flex flex-1 items-center justify-center">
-                    <img src={b.image} alt={b.alt} width={b.w} height={b.h} loading="lazy" decoding="async" className="max-h-[480px] w-auto max-w-full rounded-xl object-contain shadow-card" />
+                    <img src={b.image} alt={b.alt} width={b.w} height={b.h} loading="lazy" decoding="async" className="block h-auto w-full max-w-[512px] rounded-xl object-contain shadow-card" />
                   </div>
                   <h3 className="mt-4 text-xl">{b.title}</h3>
                   <p className="mt-1">{b.description}</p>
