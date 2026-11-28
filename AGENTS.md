@@ -29,4 +29,5 @@ use the editor.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
 - Checkout links are built only via src/components/Checkout.tsx (class botao-checkout, UTM/fbclid forwarding) so every buy button stays consistent.
-- Recipe previews use native scroll snapping on mobile and a desktop grid, with a shared full-screen enlargement, to keep the gallery browser-safe without extra carousel dependencies.
+- Both media galleries use the shared MediaCarousel with the existing Embla dependency, timed autoplay and interaction/reduced-motion pauses, so looping and swipe behavior stay consistent without new dependencies.
+- Sales-offer numeric values and example profit calculations live in src/lib/sales-offer.ts with focused tests so displayed prices and arithmetic remain consistent.

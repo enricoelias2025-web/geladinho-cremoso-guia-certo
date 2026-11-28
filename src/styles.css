@@ -177,6 +177,7 @@
   --color-cta-hover: var(--cta-hover);
   --color-rosa: var(--rosa);
   --color-creme: var(--creme);
+  --color-bonus-highlight: var(--bonus-highlight);
   --font-sans: "Poppins", system-ui, sans-serif;
   --shadow-soft: var(--shadow-soft);
   --shadow-card: var(--shadow-card);
@@ -185,6 +186,22 @@
   html { font-size: 17px; }
   body { font-family: var(--font-sans); line-height: 1.6; overflow-x: hidden; }
   h1, h2, h3 { color: var(--color-petroleo); font-weight: 700; line-height: 1.2; }
+}
+
+:root, .dark {
+  --bonus-highlight: oklch(0.48 0.13 151);
+}
+
+.sales-headline { font-size: 28px; line-height: 1.12; }
+.sales-headline > span { display: block; }
+.sales-headline .headline-last { margin-top: 8px; font-size: 12px; white-space: nowrap; }
+@media (min-width: 640px) {
+  .sales-headline { font-size: 44px; }
+  .sales-headline .headline-last { font-size: 20px; }
+}
+@media (max-width: 359px) {
+  .sales-headline { font-size: 24px; }
+  .sales-headline .headline-last { font-size: 10px; }
 }
 
 @utility shadow-forte {
