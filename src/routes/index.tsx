@@ -202,7 +202,29 @@ function Index() {
         <section className="bg-creme py-10">
           <Container>
             <h2 className="text-center text-3xl sm:text-4xl">Veja o Que Você Vai Produzir</h2>
-            <MediaCarousel images={production} label="Geladinhos produzidos" width={768} height={1024} />
+            <MediaCarousel
+              images={production}
+              label="Geladinhos produzidos"
+              width={768}
+              height={1024}
+              captions={[
+                {
+                  title: "Geladinho de Maracujá",
+                  description: "Um dos sabores mais pedidos: base cremosa com a polpa do maracujá, saquinho cheio e pronto pro freezer.",
+                },
+                {
+                  title: "Cheesecake de Frutas Vermelhas",
+                  description: "Cada receita do guia traz ingredientes e modo de preparo. É só bater a base, misturar a geleia e encher os saquinhos.",
+                },
+                {
+                  title: "Pistache Cremoso e Crème Brûlée",
+                  description: "Sabores gourmet que se destacam na vitrine e permitem cobrar mais por unidade.",
+                },
+              ]}
+            />
+            <p className="mt-3 text-center text-xs text-muted-foreground">
+              Imagens ilustrativas. A aparência do produto final pode variar.
+            </p>
           </Container>
         </section>
 

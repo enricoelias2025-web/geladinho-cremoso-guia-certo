@@ -194,14 +194,14 @@
 
 .sales-headline { font-size: 28px; line-height: 1.12; }
 .sales-headline > span { display: block; }
-.sales-headline .headline-last { margin-top: 8px; font-size: 12px; white-space: nowrap; }
+.sales-headline .headline-last { margin-top: 6px; font-size: 15px; line-height: 1.15; white-space: nowrap; }
 @media (min-width: 640px) {
   .sales-headline { font-size: 44px; }
   .sales-headline .headline-last { font-size: 20px; }
 }
-@media (max-width: 359px) {
+@media (max-width: 360px) {
   .sales-headline { font-size: 24px; }
-  .sales-headline .headline-last { font-size: 10px; }
+  .sales-headline .headline-last { font-size: 12px; }
 }
 
 @utility shadow-forte {

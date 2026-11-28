@@ -4,14 +4,16 @@ import { Button } from "@/components/ui/button";
 import { CAROUSEL_INTERVAL_MS } from "@/lib/sales-offer";
 
 type Media = readonly [src: string, alt: string];
+type Caption = { title: string; description: string };
 
-export function MediaCarousel({ images, label, width, height, onEnlarge, paused = false }: {
+export function MediaCarousel({ images, label, width, height, onEnlarge, paused = false, captions }: {
   images: readonly Media[];
   label: string;
   width: number;
   height: number;
   onEnlarge?: (index: number) => void;
   paused?: boolean;
+  captions?: readonly Caption[];
 }) {
   const [viewportRef, api] = useEmblaCarousel({ loop: true, align: "start", duration: 35 });
   const regionRef = useRef<HTMLDivElement>(null);
@@ -67,14 +69,22 @@ export function MediaCarousel({ images, label, width, height, onEnlarge, paused 
           {images.map(([src, alt], index) => (
             <div key={src} role="group" aria-roledescription="slide" aria-label={`${index + 1} de ${images.length}`}
               className="min-w-0 shrink-0 grow-0 basis-[85%] pl-4 sm:basis-[45%] lg:basis-[31%]">
-              {onEnlarge ? (
-                <Button variant="ghost" type="button" aria-label={`Ampliar: ${alt}`} onClick={() => onEnlarge(index)}
-                  className="block h-auto w-full overflow-hidden rounded-2xl p-0">
-                  <img src={src} alt={alt} width={width} height={height} loading="lazy" decoding="async" className="block h-auto w-full rounded-2xl shadow-card" />
-                </Button>
-              ) : (
-                <img src={src} alt={alt} width={width} height={height} loading="lazy" decoding="async" className="block h-auto w-full rounded-2xl shadow-card" />
-              )}
+              <div className="h-full overflow-hidden rounded-2xl border border-border bg-background shadow-card">
+                {onEnlarge ? (
+                  <Button variant="ghost" type="button" aria-label={`Ampliar: ${alt}`} onClick={() => onEnlarge(index)}
+                    className="block h-auto w-full overflow-hidden rounded-none p-0">
+                    <img src={src} alt={alt} width={width} height={height} loading="lazy" decoding="async" className="block h-auto w-full object-cover" />
+                  </Button>
+                ) : (
+                  <img src={src} alt={alt} width={width} height={height} loading="lazy" decoding="async" className="block h-auto w-full object-cover" />
+                )}
+                {captions?.[index] && (
+                  <div className="px-4 pb-4 pt-3 text-left">
+                    <h3 className="text-base font-bold leading-snug text-petroleo">{captions[index].title}</h3>
+                    <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{captions[index].description}</p>
+                  </div>
+                )}
+              </div>
             </div>
           ))}
         </div>
