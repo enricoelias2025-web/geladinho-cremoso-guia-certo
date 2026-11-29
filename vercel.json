@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/__l5e/:path*",
+      "destination": "https://geladinho-cremoso-guia-certo.lovable.app/__l5e/:path*"
+    }
+  ]
+}
