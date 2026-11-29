@@ -138,6 +138,13 @@ function RootShell({ children }: { children: ReactNode }) {
       <head>
         <HeadContent />
         <script id="meta-pixel-base" dangerouslySetInnerHTML={{ __html: PIXEL_SCRIPT }} />
+        <script
+  src="https://cdn.utmify.com.br/scripts/utms/latest.js"
+  data-utmify-prevent-xcod-sck=""
+  data-utmify-prevent-subids=""
+  async
+  defer
+/>
       </head>
       <body>
         {children}
