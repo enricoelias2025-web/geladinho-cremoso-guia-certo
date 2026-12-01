@@ -5,6 +5,7 @@ import { CheckoutButton } from "@/components/Checkout";
 import { Button } from "@/components/ui/button";
 import { MediaCarousel } from "@/components/MediaCarousel";
 import { OFFER, EXAMPLE_COST, EXAMPLE_SALE_PRICE, formatBRL, unitProfit } from "@/lib/sales-offer";
+import { cn } from "@/lib/utils";
 import logo from "@/assets/logo-gg.png.asset.json";
 import mockup from "@/assets/mockup.png.asset.json";
 import r1 from "@/assets/receita-1.png.asset.json";
@@ -57,7 +58,7 @@ function CheckItem({ children }: { children: React.ReactNode }) {
 }
 
 function Container({ children, className = "" }: { children: React.ReactNode; className?: string }) {
-  return <div className={`mx-auto max-w-6xl px-5 ${className}`}>{children}</div>;
+  return <div className={cn("mx-auto max-w-6xl px-5", className)}>{children}</div>;
 }
 
 const Arrow = () => <ArrowRight className="ml-2 inline-block h-5 w-5 align-middle" aria-hidden />;
@@ -147,17 +148,17 @@ function Index() {
     <div className="text-foreground">
       <main>
         {/* HERO */}
-        <section ref={heroRef} className="bg-rosa pb-7 pt-4 lg:pt-6">
+        <section ref={heroRef} className="bg-rosa pb-5 pt-2 lg:pt-3">
           <Container className="max-w-3xl text-center">
             <span className="inline-block rounded-full bg-background px-4 py-1.5 text-sm font-semibold text-petroleo">E-book em PDF • Renda extra em casa</span>
-            <h1 className="sales-headline mt-3 font-bold">
+            <h1 className="sales-headline mt-2 font-bold">
               <span>40 Receitas de</span>
               <span className="whitespace-nowrap text-coral">Geladinho Gourmet</span>
               <span className="headline-last">para Fazer Renda Extra em Casa <strong className="text-bonus-highlight">+ Bônus</strong></span>
             </h1>
-            <p className="mx-auto mt-4 max-w-xl text-lg">Para quem quer fazer geladinho gourmet cremoso em casa, sem errar a receita e sabendo quanto cobrar por cada um.</p>
-            <img src={mockup.url} alt="Mockup do e-book Geladinho Cremoso com os dois bônus, páginas de receitas, certificado e geladinhos" width={1536} height={1024} loading="eager" fetchPriority="high" decoding="sync" className="mt-4 w-full rounded-3xl" />
-            <CheckoutButton className="mt-4 sm:w-full sm:max-w-xl">{CTA} <Arrow /></CheckoutButton>
+            <p className="mx-auto mt-3 max-w-xl text-lg">Para quem quer fazer geladinho gourmet cremoso em casa, sem errar a receita e sabendo quanto cobrar por cada um.</p>
+            <img src={mockup.url} alt="Mockup do e-book Geladinho Cremoso com os dois bônus, páginas de receitas, certificado e geladinhos" width={1536} height={1024} loading="eager" fetchPriority="high" decoding="sync" className="mt-3 w-full rounded-3xl" />
+            <CheckoutButton className="mt-3 sm:w-full sm:max-w-xl">{CTA} <Arrow /></CheckoutButton>
             <p className="mt-3 font-semibold text-petroleo">R$ 9,90 • pagamento único • Garantia de 7 dias</p>
             <p className="mt-1 text-sm text-muted-foreground">Você recebe o PDF por e-mail logo após a confirmação do pagamento.</p>
           </Container>
@@ -202,6 +203,7 @@ function Index() {
         <section className="bg-creme py-10">
           <Container>
             <h2 className="text-center text-3xl sm:text-4xl">Veja o Que Você Vai Produzir</h2>
+            <p className="mx-auto mt-3 max-w-2xl text-center">Receitas passo a passo e geladinhos gourmet cremosos, prontos pra congelar e vender.</p>
             <MediaCarousel
               images={production}
               label="Geladinhos produzidos"
