@@ -29,5 +29,7 @@ use the editor.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
 - Checkout links are built only via src/components/Checkout.tsx (class botao-checkout, UTM/fbclid forwarding) so every buy button stays consistent.
-- Both media galleries use the shared MediaCarousel with the existing Embla dependency, timed autoplay and interaction/reduced-motion pauses, so looping and swipe behavior stay consistent without new dependencies.
-- Sales-offer numeric values and example profit calculations live in src/lib/sales-offer.ts with focused tests so displayed prices and arithmetic remain consistent.
+- The single recipe/flavor gallery uses MediaCarousel and existing Embla; PainCarousel uses CSS scroll-snap without slide autoplay so video visibility controls playback independently.
+- All editable offer values and promotion date helpers live in src/lib/sales-offer.ts; browser timers refresh on midnight/focus and tests cover Brasília boundaries and distinct plan checkouts.
+
+- Meta base and delegated checkout tracking stay in the root head; checkout elements provide plan/value attributes and the plans observer emits ViewContent once, avoiding duplicate handlers.

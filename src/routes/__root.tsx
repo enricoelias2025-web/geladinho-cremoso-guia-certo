@@ -10,6 +10,7 @@ import {
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
 
+import { CONFIG } from "@/lib/sales-offer";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
@@ -81,10 +82,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Geladinho Cremoso | Geladinhos Gourmet" },
-      { name: "author", content: "Geladinhos Gourmet" },
+      
+      { name: "author", content: CONFIG.brand },
       { property: "og:type", content: "website" },
-      { property: "og:site_name", content: "Geladinhos Gourmet" },
+      { property: "og:site_name", content: CONFIG.brand },
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [
@@ -97,7 +98,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap",
       },
     ],
   }),
@@ -115,7 +116,7 @@ n.queue=[];t=b.createElement(e);t.async=!0;
 t.src=v;s=b.getElementsByTagName(e)[0];
 s.parentNode.insertBefore(t,s)}(window, document,'script',
 'https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', '1471026337794981');
+fbq('init', '${CONFIG.pixelId}');
 fbq('track', 'PageView');
 
 document.addEventListener("click", function (e) {
@@ -123,9 +124,10 @@ document.addEventListener("click", function (e) {
   if (t && typeof window.fbq === "function") {
     try {
       window.fbq("track", "InitiateCheckout", {
-        content_name: "Geladinho Cremoso",
+        content_name: "${CONFIG.brand}",
         content_type: "product",
-        value: 9.90,
+        value: Number(t.getAttribute("data-value")),
+        content_ids: [t.getAttribute("data-plan")],
         currency: "BRL"
       });
     } catch (err) {}
@@ -138,6 +140,7 @@ function RootShell({ children }: { children: ReactNode }) {
       <head>
         <HeadContent />
         <script id="meta-pixel-base" dangerouslySetInnerHTML={{ __html: PIXEL_SCRIPT }} />
+        {/* UTMify — global attribution script */}
         <script
   src="https://cdn.utmify.com.br/scripts/utms/latest.js"
   data-utmify-prevent-xcod-sck=""

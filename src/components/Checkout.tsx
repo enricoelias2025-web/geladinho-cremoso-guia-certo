@@ -1,36 +1,25 @@
 import { useEffect, useState, type ReactNode } from "react";
-
-export const CHECKOUT_URL = "https://pay.cakto.com.br/pw9s9ad_1364862";
+import { CONFIG, type Plan } from "@/lib/sales-offer";
+import { Button } from "@/components/ui/button";
+export const CHECKOUT_URL = CONFIG.complete.checkout;
 const KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "fbclid"];
-
-export function buildCheckoutUrl(search: string): string {
-  const src = new URLSearchParams(search);
-  const out = new URLSearchParams();
-  for (const k of KEYS) {
-    const v = src.get(k);
-    if (v) out.set(k, v);
+export function buildCheckoutUrl(search: string, plan: Plan = "complete", base: string = CONFIG[plan].checkout): string {
+  const url = new URL(base);
+  const source = new URLSearchParams(search);
+  for (const key of KEYS) {
+    const value = source.get(key);
+    if (value) url.searchParams.set(key, value);
   }
-  const q = out.toString();
-  if (!q) return CHECKOUT_URL;
-  return CHECKOUT_URL + (CHECKOUT_URL.includes("?") ? "&" : "?") + q;
+  return url.toString();
 }
-
-export function useCheckoutUrl() {
-  const [url, setUrl] = useState(CHECKOUT_URL);
-  useEffect(() => setUrl(buildCheckoutUrl(window.location.search)), []);
+export function useCheckoutUrl(plan: Plan = "complete") {
+  const [url, setUrl] = useState<string>(CONFIG[plan].checkout);
+  useEffect(() => setUrl(buildCheckoutUrl(window.location.search, plan)), [plan]);
   return url;
 }
-
-export function CheckoutButton({ children, className = "" }: { children?: ReactNode; className?: string }) {
-  const url = useCheckoutUrl();
-  return (
-    <a
-      href={url}
-      target="_blank"
-      rel="noopener noreferrer"
-      className={`botao-checkout flex min-h-14 w-full items-center justify-center rounded-xl bg-cta px-6 py-3 text-center text-lg font-bold text-primary-foreground shadow-soft transition-colors hover:bg-cta-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-petroleo sm:w-auto ${className}`}
-    >
-      <span>{children ?? "QUERO O GELADINHO CREMOSO →"}</span>
-    </a>
-  );
+export function CheckoutButton({ children, className = "", plan = "complete" }: { children?: ReactNode; className?: string; plan?: Plan }) {
+  const url = useCheckoutUrl(plan);
+  return <Button asChild className={`botao-checkout min-h-14 h-auto w-full whitespace-normal rounded-2xl bg-cta px-6 py-4 text-center text-lg font-bold text-primary-foreground shadow-soft hover:bg-cta-hover ${className}`}>
+    <a href={url} target="_blank" rel="noopener noreferrer" data-plan={plan} data-value={CONFIG[plan].price}>{children ?? "Quero o plano Completo"}</a>
+  </Button>;
 }

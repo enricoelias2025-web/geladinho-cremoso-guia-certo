@@ -1,15 +1,15 @@
 import { describe, expect, it } from "vitest";
-import { CAROUSEL_INTERVAL_MS, EXAMPLE_COST, EXAMPLE_SALE_PRICE, OFFER, unitProfit } from "@/lib/sales-offer";
-
-describe("sales offer rules", () => {
-  it("uses the promotional price of R$ 9.90", () => expect(OFFER.price).toBe(9.9));
-  it("uses the regular price of R$ 79.90", () => expect(OFFER.regularPrice).toBe(79.9));
-  it("ends the announced promotion on December 31, 2026", () => expect(OFFER.promotionEnd).toBe("2026-12-31"));
-  it("keeps the seven-day guarantee", () => expect(OFFER.guaranteeDays).toBe(7));
-  it("advances the carousel every 3.5 seconds", () => expect(CAROUSEL_INTERVAL_MS).toBe(3500));
-  it("calculates R$ 4.18 profit from the existing cost and sale price", () => {
-    expect(EXAMPLE_COST).toBe(1.82);
-    expect(EXAMPLE_SALE_PRICE).toBe(6);
-    expect(unitProfit(EXAMPLE_COST, EXAMPLE_SALE_PRICE)).toBe(4.18);
-  });
+import { CONFIG, CAROUSEL_INTERVAL_MS, promotionActive, brasiliaDate, nextBrasiliaMidnight } from "@/lib/sales-offer";
+describe("offer rules", () => {
+  it("charges R$ 10.00 for Basic", () => expect(CONFIG.basic.price).toBe(10));
+  it("charges R$ 19.90 for Complete", () => expect(CONFIG.complete.price).toBe(19.9));
+  it("has no unconfirmed crossed prices", () => { expect(CONFIG.basic.crossedPrice).toBe(""); expect(CONFIG.complete.crossedPrice).toBe(""); });
+  it("guarantees seven days", () => expect(CONFIG.guaranteeDays).toBe(7));
+  it("keeps promotion through December 31 at 23:59 Brasília", () => expect(promotionActive(Date.parse("2027-01-01T02:59:59Z"))).toBe(true));
+  it("hides promotion at Brasília New Year", () => expect(promotionActive(Date.parse("2027-01-01T03:00:00Z"))).toBe(false));
+  it("uses Brasília dates before midnight", () => expect(brasiliaDate(Date.parse("2026-12-03T02:59:59Z"))).toBe("02/12/2026"));
+  it("changes date exactly at Brasília midnight", () => expect(brasiliaDate(Date.parse("2026-12-03T03:00:00Z"))).toBe("03/12/2026"));
+  it("schedules the next Brasília midnight", () => expect(nextBrasiliaMidnight(Date.parse("2026-12-03T02:59:59Z"))).toBe(Date.parse("2026-12-03T03:00:00Z")));
+  it("keeps the official calculator", () => expect(CONFIG.calculator).toBe("https://calculadorageladinhos.lovable.app/"));
+  it("keeps carousel interval", () => expect(CAROUSEL_INTERVAL_MS).toBe(3500));
 });

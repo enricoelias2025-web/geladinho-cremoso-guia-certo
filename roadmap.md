@@ -1,6 +1,6 @@
-# Ajustes da página de vendas
-
-- [x] Compactar a headline e automatizar os dois carrosséis.
-- [x] Resumir a conta e destacar a oferta e a chamada final.
-- [x] Incorporar as três fotos originais de produção.
-- [x] Conferir celular, computador, interação e checkout preservado.
+# Atualização Geladinhos Gourmet
+- [ ] Centralizar configuração e testar planos, parâmetros e datas.
+- [ ] Identificar e otimizar materiais reais, vídeos e pôsteres.
+- [ ] Atualizar seções existentes e acrescentar seções solicitadas sem duplicar galeria.
+- [ ] Preservar Pixel/UTM e atualizar páginas legais.
+- [ ] Conferir celular 360px, desktop, controles e carregamento.
