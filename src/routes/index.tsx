@@ -25,6 +25,7 @@ import producaoFrutas from "@/assets/producao-frutas-vermelhas.png.asset.json";
 import producaoPistache from "@/assets/producao-pistache-creme-brulee.png.asset.json";
 import bonusSobremesas from "@/assets/bonus-sobremesas-festivas.png.asset.json";
 import bonusPanetones from "@/assets/bonus-panetones-gourmet.png.asset.json";
+import guia4Erros from "@/assets/Capa De Livro De Geladinhos Gourmet - 9 (1).png";
 const TITLE = "Geladinhos Gourmet | 150 receitas de geladinho gourmet cremoso";
 const DESC = "Mais de 150 receitas para fazer geladinhos gourmet cremosos em casa. Base Italiana, passo a passo e dois planos com acesso vitalício e garantia de 7 dias.";
 const DOMAIN = "https://geladinho-cremoso-guia-certo.lovable.app";
