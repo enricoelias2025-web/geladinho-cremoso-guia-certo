@@ -1,6 +1,7 @@
-# Atualização Geladinhos Gourmet
-- [ ] Centralizar configuração e testar planos, parâmetros e datas.
-- [ ] Identificar e otimizar materiais reais, vídeos e pôsteres.
-- [ ] Atualizar seções existentes e acrescentar seções solicitadas sem duplicar galeria.
-- [ ] Preservar Pixel/UTM e atualizar páginas legais.
-- [ ] Conferir celular 360px, desktop, controles e carregamento.
+# Reformulação Geladinhos Gourmet
+- [ ] Atualizar configuração, preços, três checkouts e testes de UTMs/regras.
+- [ ] Otimizar e cadastrar as três capas e seis receitas novas, sem capas no carrossel.
+- [ ] Reorganizar a página na ordem solicitada e refazer topo, receitas, conteúdo, bônus, Lívia e planos.
+- [ ] Ajustar vídeos visíveis, carrossel contínuo, pop-up do Básico e chamada final.
+- [ ] Preservar Pixel, UTMify, UTMs e páginas legais; revisar textos e meta descrição.
+- [ ] Testar regras e conferir em 390x700 e desktop: botões, links, vídeos, carrossel, pop-up e rolagem lateral.

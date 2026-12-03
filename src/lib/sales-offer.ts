@@ -1,18 +1,18 @@
 /** Single editable source for business values, public links and offer rules. */
 export const CONFIG = {
   brand: "Geladinhos Gourmet",
-  basic: { price: 10, crossedPrice: "", checkout: "https://pay.cakto.com.br/xqv2pcq_1402158" },
-  complete: { price: 19.9, crossedPrice: "", checkout: "https://pay.cakto.com.br/pw9s9ad_1364862" },
+  basic: { price: 10, crossedPrice: "R$ 47,00", checkout: "https://pay.cakto.com.br/xqv2pcq_1402158" },
+  complete: { price: 19.9, crossedPrice: "R$ 179,90", checkout: "https://pay.cakto.com.br/37s6jwy" },
+  completePopup: { price: 14.9, crossedPrice: "R$ 19,90", checkout: "https://pay.cakto.com.br/pw9s9ad_1364862" },
   calculator: "https://calculadorageladinhos.lovable.app/",
   guaranteeDays: 7,
   promotionDeadline: "2026-12-31 23:59",
   timeZone: "America/Sao_Paulo",
   pixelId: "1471026337794981",
   contact: "liviagourmet40@gmail.com",
-  bio: "Geladinhos Gourmet reúne receitas e guias pensados pra você acertar o ponto do geladinho cremoso em casa, com medida, passo a passo e o caminho para vender.",
-  neutralAlternativeConfirmed: false,
+  neutralAlternativeConfirmed: true,
 } as const;
-export type Plan = "basic" | "complete";
+export type Plan = "basic" | "complete" | "completePopup";
 export const CAROUSEL_INTERVAL_MS = 3500;
 export const formatBRL = (value: number) => new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" }).format(value);
 export function promotionEndsAt(): number {
